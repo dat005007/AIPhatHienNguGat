@@ -1,0 +1,1321 @@
+/* =================================================================
+   1. DỌN DẸP GIAO DIỆN STREAMLIT MẶC ĐỊNH
+================================================================= */
+/* Làm trong suốt thanh header */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    
+}
+
+/* TIÊU DIỆT TẬN GỐC cụm nút bên phải (Deploy, Menu 3 chấm...) */
+[data-testid="stHeaderActions"], 
+.stAppDeployButton, 
+#MainMenu {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* BẢO VỆ NÚT SIDEBAR: Ép buộc phải luôn luôn hiển thị */
+[data-testid="collapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    z-index: 9999 !important; /* Đẩy lên lớp trên cùng để không bị ai che khuất */
+}
+
+/* Ẩn Footer rác */
+footer {
+    display: none !important;
+}
+
+/* Ép khung làm việc sát trần, chống phình to, VÀ KÉO GẦN LẠI SIDEBAR */
+.block-container {
+    padding-top: 1.5rem !important; 
+    padding-bottom: 0rem !important;
+    
+    /* 👇 HAI LỆNH MỚI: Ép lề trái và phải hẹp lại để giao diện sát vào Sidebar 👇 */
+    padding-left: 2rem !important; 
+    padding-right: 2rem !important; 
+    
+    max-width: 100% !important; 
+}
+
+/* Đẩy tiêu đề chính gọn gàng lại và CĂN GIỮA TUYỆT ĐỐI */
+[data-testid="stMain"] h1 {
+    margin-top: -50px !important; 
+    padding-bottom: 20px !important;
+    font-size: 3.2rem !important; 
+    
+    /* 👇 HAI LỆNH CHÍ MẠNG: Tự động canh giữa dù mở hay đóng Sidebar 👇 */
+    width: 100% !important; 
+    text-align: center !important; 
+}
+
+/* Gọn gàng thanh Sidebar */
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 0rem !important;
+}
+
+/* Ép nội dung sidebar sát lên trên, loại bỏ khoảng trắng thừa */
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 0.5rem !important;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 0 !important;
+}
+
+/* =================================================================
+   2. TÙY CHỈNH CAMERA CHỐNG PHÌNH TO
+================================================================= */
+div[data-testid="stElementContainer"]:has(iframe[title*="webrtc"]) {
+    padding: 10px !important;
+    margin-top: -30px !important;
+    width: 100% !important;
+}
+
+iframe[title*="webrtc"] {
+    border-style: solid !important;
+    border-width: 3px !important;
+    border-radius: 15px !important;
+    width: 100% !important;
+}
+
+/* Tiêu diệt triệt để iframe tàng hình của auto-refresh gây lỗi bố cục */
+iframe[title*="autorefresh"] {
+    display: none !important;
+}
+
+video {
+    max-height: 420px !important; 
+    width: 100% !important;
+    object-fit: contain !important; 
+    border-radius: 25px !important; 
+}
+
+/* =================================================================
+   3. BANNER CẢNH BÁO TẠI TRẠM LÁI XE (LIVE)
+================================================================= */
+/* Khung định dạng chung cho cả 3 loại Banner */
+.banner-trang-thai, .banner-nguy-hiem, .banner-canh-bao {
+    border-radius: 100px;
+    text-align: center;
+    padding: 8px 5px !important;
+    margin-bottom: 15px !important;
+}
+.banner-trang-thai h3, .banner-nguy-hiem h3, .banner-canh-bao h3 { 
+    margin: 0 !important; 
+    font-size: 1rem !important; 
+    line-height: 1.2 !important; 
+}
+.banner-trang-thai p, .banner-nguy-hiem p, .banner-canh-bao p { 
+    font-size: 1rem !important; 
+    margin: 0 !important; 
+}
+
+/* Màu sắc từng loại Banner */
+/* 👇 Đã sửa margin-top thành 5px để đẩy nó xích xuống ngang hàng với bên trái 👇 */
+.banner-trang-thai { background-color: #1e1e1e; border: 2px solid #4CAF50; margin-top: 5px !important;}
+.banner-trang-thai h3 { color: #4CAF50; }
+.banner-trang-thai p { color: #CCCCCC; margin-top: -12px !important; }
+
+.banner-nguy-hiem { background-color: #330000; border: 2px solid #FF0000; margin-top: 5px !important;}
+.banner-nguy-hiem h3 { color: #FF4444; }
+.banner-nguy-hiem p { color: #FFCCCC; margin-top: -10px !important; }
+
+.banner-canh-bao { background-color: #333300; border: 2px solid #FFFF00; margin-top: 5px !important;}
+.banner-canh-bao h3 { color: #FFFF44; }
+.banner-canh-bao p { color: #FFFFCC; }
+
+/* =================================================================
+   HIỆU ỨNG TƯƠNG TÁC (NẢY LÊN & PHÁT SÁNG) CHO 3 THẺ KPI
+================================================================= */
+.kpi-box {
+    padding: 20px 10px;
+    border-radius: 150px; /* Khung hình bầu dục Đạt đã chọn */
+    text-align: center;
+    margin-bottom: 0px;
+    /* 👇 Lệnh quan trọng tạo đà cho hiệu ứng di chuyển mượt mà 👇 */
+    transition: all 0.3s ease-in-out !important; 
+}
+
+/* 👇 ĐÂY LÀ ĐOẠN LÀM NÓ NẢY LÊN KHI DI CHUỘT 👇 */
+.kpi-box:hover {
+    transform: translateY(-8px) scale(1.02) !important; /* Nảy lên cao hơn và hơi phình to ra 2% */
+    cursor: pointer; /* Biến con trỏ chuột thành hình bàn tay bấm */
+}
+
+/* 👇 ĐÂY LÀ ĐOẠN LÀM NÓ TỎA HÀO QUANG KHI DI CHUỘT 👇 */
+.box-tong:hover { 
+    box-shadow: 0px 0px 30px rgba(0, 229, 255, 0.6) !important; 
+    border-color: #ffffff !important; /* Viền sáng trắng lên */
+}
+.box-ngu:hover { 
+    box-shadow: 0px 0px 30px rgba(255, 75, 75, 0.6) !important; 
+    border-color: #ffffff !important; 
+}
+.box-ngap:hover { 
+    box-shadow: 0px 0px 30px rgba(255, 165, 0, 0.6) !important; 
+    border-color: #ffffff !important; 
+}
+
+/* ================= CHỈNH KÍCH THƯỚC CHỮ ================= */
+
+/* Dòng chữ Tiêu đề (VD: Tổng số cảnh báo, Vi phạm ngủ gật) */
+.kpi-title { 
+    /* Kích thước chữ (1.1rem tương đương khoảng 17px-18px) 
+       👉 Thích to ra thì sửa thành 1.3rem hoặc 1.5rem */
+    font-size: 1.5rem; 
+    
+    /* Độ in đậm của chữ (từ 100 đến 900) */
+    font-weight: 600; 
+    
+    color: #DDDDDD; /* Màu xám nhạt */
+    
+    /* Đẩy dòng này cách xa con số khổng lồ bên dưới một chút (5px) */
+    margin-bottom: 5px; 
+}
+
+/* Con số khổng lồ ở giữa (VD: 100, 88, 12) */
+.kpi-number { 
+    /* Kích thước chữ CỰC TO. 
+       👉 Thích số khổng lồ bành trướng hơn thì quất 3.5rem hoặc 4.0rem */
+    font-size: 3rem; 
+    
+    font-weight: 900; /* In đậm tối đa */
+    margin: 0; 
+    line-height: 1.2; 
+}
+
+/* Dòng chữ phụ chú nhỏ ở dưới cùng (VD: Mức độ nguy hiểm) */
+.kpi-sub { 
+    /* Kích thước chữ rất nhỏ gọn 
+       👉 Thích to dễ nhìn thì đổi thành 1.0rem hoặc 1.1rem */
+    font-size: 0.9rem; 
+    
+    font-weight: bold; 
+    
+    /* Đẩy chữ này cách xa con số khổng lồ phía trên nó một chút (5px) */
+    margin-top: 5px; 
+}
+
+/* Màu sắc từng thẻ KPI */
+.box-tong { 
+    border: 2px solid #00E5FF; 
+    background-color: rgba(0, 229, 255, 0.05);
+    box-shadow: 0px 0px 15px rgba(0, 229, 255, 0.2);
+}
+.box-tong .kpi-number { color: #00E5FF; }
+
+.box-ngu { 
+    border: 2px solid #FF4B4B; 
+    background-color: rgba(255, 75, 75, 0.1);
+    box-shadow: 0px 0px 15px rgba(255, 75, 75, 0.2);
+}
+.box-ngu .kpi-number, .box-ngu .kpi-sub { color: #FF4B4B; }
+
+.box-ngap { 
+    border: 2px solid #FFA500; 
+    background-color: rgba(255, 165, 0, 0.1);
+    box-shadow: 0px 0px 15px rgba(255, 165, 0, 0.2);
+}
+.box-ngap .kpi-number, .box-ngap .kpi-sub { color: #FFA500; }
+
+/* =================================================================
+   4b. GIAO DIỆN TRANG CÀI ĐẶT – CARD STYLE
+================================================================= */
+
+/* Giảm khoảng cách giữa 3 ô cài đặt + đồng bộ chiều cao */
+[data-testid="stLayoutWrapper"]:has(.marker-detect),
+[data-testid="stLayoutWrapper"]:has(.marker-sound),
+[data-testid="stLayoutWrapper"]:has(.marker-voice) {
+    margin-bottom: 10px !important;
+}
+
+/* Padding bên trong mỗi card – ép sát lên trần */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) > [data-testid="stVerticalBlock"] {
+    padding: 6px 18px 8px 18px !important;
+    gap: 4px !important;
+}
+
+/* Thu gọn khoảng trống các element bên trong card cài đặt */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Ép marker span ẩn không chiếm không gian — CHỈ child trực tiếp của bordered block */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child,
+[data-testid="stLayoutWrapper"]:has(.marker-sound) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+}
+
+/* Ép stMarkdown wrapper chứa marker span — chỉ marker, không ảnh hưởng header */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdown"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child [data-testid="stMarkdown"] {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Thu gọn gap dọc bên trong các card */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stVerticalBlock"] {
+    gap: 0 !important;
+}
+
+/* Thu gọn divider bên trong card voice */
+[data-testid="stLayoutWrapper"]:has(.marker-voice) hr {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+}
+
+/* Thu gọn info box cũ (stAlert) trong card voice – giữ phòng hờ */
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stAlert"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stNotification"] {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stAlert"] [role="alert"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stNotification"] [role="alert"] {
+    padding: 0.4rem 1rem !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stAlert"] p,
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stNotification"] p {
+    margin: 0 !important;
+    line-height: 1.3 !important;
+}
+
+/* Ép nút bấm trong card voice cùng chiều cao với info box */
+[data-testid="stLayoutWrapper"]:has(.marker-voice) button[kind="secondary"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) [data-testid="stBaseButton-secondary"] button {
+    min-height: 42px !important;
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+}
+
+/* === TRIỆT ĐỂ: Ép wrapper chứa info hint về 0 spacing === */
+[data-testid="stElementContainer"]:has(.voice-info-hint) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+[data-testid="stMarkdown"]:has(.voice-info-hint),
+[data-testid="stMarkdownContainer"]:has(.voice-info-hint) {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+}
+
+/* Căn giữa chiều dọc giữa cột header và cột điều khiển */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) [data-testid="stHorizontalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) [data-testid="stHorizontalBlock"] {
+    align-items: center !important;
+}
+
+/* Header bên trong mỗi card */
+.sec-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+}
+.sec-icon {
+    font-size: 1.45rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+}
+.sec-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 3px 0;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+}
+.sec-sub {
+    font-size: 0.78rem;
+    color: #aaaaaa;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Màu icon */
+.icon-detect { background: rgba(255, 75,  75,  0.18); }
+.icon-sound  { background: rgba(0,  229, 255, 0.14); }
+.icon-voice  { background: rgba(156, 39, 176, 0.18); }
+.icon-reset  { background: rgba(255, 165,  0, 0.14); }
+.icon-zalo   { background: rgba(0,  104, 255, 0.15); }
+
+/* Viền và hover từng card – màu riêng qua :has() */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) {
+    border-color: rgba(255, 75, 75, 0.35) !important;
+    border-radius: 14px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-detect):hover {
+    border-color: rgba(255, 75, 75, 0.75) !important;
+    box-shadow: 0 0 26px rgba(255, 75, 75, 0.35) !important;
+    transform: translateY(-4px) scale(1.005) !important;
+    cursor: pointer;
+}
+
+/* Nới chiều cao khung phát hiện + hạ slider để lộ số đầu/cuối */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) > [data-testid="stVerticalBlock"] {
+    padding-bottom: 16px !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-detect) div[data-testid="stSlider"] {
+    margin-bottom: 8px !important;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-sound) {
+    border-color: rgba(0, 229, 255, 0.30) !important;
+    border-radius: 14px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-sound):hover {
+    border-color: rgba(0, 229, 255, 0.70) !important;
+    box-shadow: 0 0 26px rgba(0, 229, 255, 0.30) !important;
+    transform: translateY(-4px) scale(1.005) !important;
+    cursor: pointer;
+}
+
+/* Nới chiều cao khung âm thanh + hạ nút kiểm tra để lộ số đầu/cuối slider */
+[data-testid="stLayoutWrapper"]:has(.marker-sound) > [data-testid="stVerticalBlock"] {
+    padding-bottom: 16px !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-sound) div[data-testid="stSlider"] {
+    margin-bottom: 8px !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-sound) [data-testid="stButton"] {
+    margin-top: 8px !important;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-voice) {
+    border-color: rgba(156, 39, 176, 0.35) !important;
+    border-radius: 14px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-voice):hover {
+    border-color: rgba(156, 39, 176, 0.75) !important;
+    box-shadow: 0 0 26px rgba(156, 39, 176, 0.35) !important;
+    transform: translateY(-4px) scale(1.005) !important;
+    cursor: pointer;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-reset) {
+    border-color: rgba(255, 165, 0, 0.30) !important;
+    border-radius: 14px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-reset):hover {
+    border-color: rgba(255, 165, 0, 0.70) !important;
+    box-shadow: 0 0 26px rgba(255, 165, 0, 0.30) !important;
+    transform: translateY(-4px) scale(1.005) !important;
+    cursor: pointer;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) {
+    border-color: rgba(0, 104, 255, 0.30) !important;
+    border-radius: 14px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-zalo):hover {
+    border-color: rgba(0, 104, 255, 0.70) !important;
+    box-shadow: 0 0 26px rgba(0, 104, 255, 0.30) !important;
+    transform: translateY(-4px) scale(1.005) !important;
+    cursor: pointer;
+}
+
+/* Hộp hiển thị giá trị hiện tại */
+.settings-val-box {
+    background: rgba(0, 0, 0, 0.30);
+    border: 2px solid;
+    border-radius: 10px;
+    padding: 10px 6px 8px 6px;
+    text-align: center;
+    margin-top: 0;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.svb-label {
+    display: block;
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #bbbbbb;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.svb-number {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+
+
+/* =================================================================
+   5. THU HẸP KHOẢNG TRỐNG BÊN TAB THỐNG KÊ
+================================================================= */
+/* 1. Ép Tiêu đề "Kho Dữ Liệu..." (Thẻ h2) sát xuống dưới */
+h2 {
+    padding-bottom: 0px !important;
+    margin-bottom: -10px !important;
+    /* Thêm 2 lệnh chí mạng để căn giữa */
+    width: 100% !important; 
+    text-align: center !important;
+}
+
+/* 2. Ép đường kẻ ngang (---) mỏng lại, bớt chiếm diện tích trên dưới */
+hr {
+    margin-top: 10px !important;
+    margin-bottom: 5px !important;
+}
+
+/* 3. Kéo Tiêu đề "Báo Cáo Tổng Quan..." (Thẻ h3) nhích lên trên */
+h3 {
+    padding-top: 0px !important;
+    margin-top: 0px !important;
+}
+
+/* =================================================================
+   6. CLASSES CHUYÊN DỤNG (THAY THẾINLINE STYLES TRONG PYTHON)
+================================================================= */
+
+/* Tiêu đề trang Camera Live */
+.cam-heading {
+    margin-top: 0px !important;
+    margin-bottom: 10px !important;
+}
+
+/* Hộp checklist an toàn / hướng dẫn ở tab Trạm Lái Xe */
+.checklist-box {
+    background-color: #262730;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+/* Chữ "lần" nhỏ đi kèm số KPI lớn */
+.kpi-lan {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+/* Sub-text ngày tháng trong KPI tổng */
+.kpi-sub-date {
+    color: #aaaaaa;
+}
+
+/* Canh hàng label trong khung cài báo điện thoại */
+.ntfy-label-left,
+.ntfy-label-right {
+    margin-top: 0px !important; /* Reset về 0 */
+    line-height: 1.2 !important;
+}
+
+/* Đồng bộ 3 ô còn lại theo chiều cao/độ rộng của ô "Tên kênh" (tránh ép theme gây xấu) */
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) .ntfy-status-box {
+    width: 100% !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) [data-testid="stNumberInput"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) [data-testid="stNumberInput"] [role="spinbutton"],
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) [data-testid="stNumberInput"] button {
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+}
+
+/* =================================================================
+   7. TRANG CÀI ĐẶT – HERO HEADER & QUICK-NAV
+================================================================= */
+
+/* Hero Header */
+.settings-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 28px;
+    margin-bottom: 0px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(168,85,247,0.12) 50%, rgba(0,229,255,0.08) 100%);
+    border: 1px solid rgba(99,102,241,0.35);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+}
+.settings-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(168,85,247,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.settings-hero-icon {
+    font-size: 2.8rem;
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.35), rgba(168,85,247,0.35));
+    border: 1.5px solid rgba(168,85,247,0.5);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 24px rgba(168,85,247,0.25);
+}
+.settings-hero-title {
+    font-size: 1.7rem !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px 0 !important;
+    padding: 0 !important;
+    background: linear-gradient(90deg, #c4b5fd, #818cf8, #67e8f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: left !important;
+    width: auto !important;
+    letter-spacing: -0.3px;
+}
+.settings-hero-sub {
+    font-size: 0.82rem;
+    color: #9ca3af;
+    margin: 0 !important;
+    letter-spacing: 0.2px;
+}
+
+/* Quick-Nav pill bar */
+.settings-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0 18px 0;
+    align-items: center;
+}
+.snav-badge {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: default;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+.snav-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.snav-detect { background: rgba(255,75,75,0.18);  border: 1px solid rgba(255,75,75,0.5);  color: #fca5a5; }
+.snav-sound  { background: rgba(0,229,255,0.14);  border: 1px solid rgba(0,229,255,0.45); color: #67e8f9; }
+.snav-voice  { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.5); color: #c4b5fd; }
+.snav-notify { background: rgba(0,104,255,0.15);  border: 1px solid rgba(0,104,255,0.5);  color: #93c5fd; }
+.snav-reset  { background: rgba(255,165,0,0.15);  border: 1px solid rgba(255,165,0,0.45); color: #fcd34d; }
+
+/* =================================================================
+   8. NÂNG CẤP SECTION CARDS – ĐỘ SÂU & KHOẢNG CÁCH
+================================================================= */
+
+/* Thêm transition mượt cho tất cả card cài đặt */
+[data-testid="stLayoutWrapper"]:has(.marker-detect),
+[data-testid="stLayoutWrapper"]:has(.marker-sound),
+[data-testid="stLayoutWrapper"]:has(.marker-voice),
+[data-testid="stLayoutWrapper"]:has(.marker-zalo),
+[data-testid="stLayoutWrapper"]:has(.marker-reset) {
+    background: rgba(255,255,255,0.02) !important;
+}
+
+/* Tăng padding bên trong cards để thoáng hơn */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-sound) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-voice) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(.marker-reset) > [data-testid="stVerticalBlock"] {
+    padding: 10px 22px 14px 22px !important;
+}
+
+/* ─ Icon section lớn hơn, đẹp hơn */
+.sec-icon {
+    font-size: 1.5rem !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 13px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+}
+.sec-title {
+    font-size: 1.08rem !important;
+    letter-spacing: 0.15px !important;
+}
+
+/* ─ Reset card: nổi bật cảnh báo nhẹ */
+[data-testid="stLayoutWrapper"]:has(.marker-reset) {
+    background: rgba(255,165,0,0.04) !important;
+}
+
+/* ─ Val-box: bo tròn hơn và thêm hiệu ứng glow */
+.settings-val-box {
+    border-radius: 14px !important;
+    transition: box-shadow 0.3s ease !important;
+}
+.settings-val-box:hover {
+    box-shadow: 0 0 16px currentColor !important;
+    opacity: 0.9 !important;
+}
+
+/* ─ Khoảng cách giữa các cards */
+[data-testid="stLayoutWrapper"]:has(.marker-detect),
+[data-testid="stLayoutWrapper"]:has(.marker-sound),
+[data-testid="stLayoutWrapper"]:has(.marker-voice),
+[data-testid="stLayoutWrapper"]:has(.marker-zalo) {
+    margin-bottom: 14px !important;
+}
+
+/* ─ Override h1 chỉ trong settings hero, không ảnh hưởng h1 toàn app */
+[data-testid="stMain"] .settings-hero-title {
+    margin-top: 0 !important;
+    padding-bottom: 0 !important;
+    font-size: 1.7rem !important;
+    text-align: left !important;
+}
+
+/* =================================================================
+   9. SLIDER & TOGGLE REFINEMENTS
+================================================================= */
+
+/* Slider track màu gradient */
+[data-testid="stLayoutWrapper"]:has(.marker-detect) [data-testid="stSlider"] > div > div > div > div {
+    background: linear-gradient(90deg, rgba(255,75,75,0.5), rgba(255,75,75,0.9)) !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-sound) [data-testid="stSlider"] > div > div > div > div {
+    background: linear-gradient(90deg, rgba(0,229,255,0.5), rgba(0,229,255,0.9)) !important;
+}
+
+/* Toggle labels đậm hơn */
+[data-testid="stToggle"] label {
+    font-weight: 600 !important;
+    color: #e5e7eb !important;
+}
+
+/* Button hover glow */
+[data-testid="stLayoutWrapper"]:has(.marker-sound) button,
+[data-testid="stLayoutWrapper"]:has(.marker-voice) button {
+    transition: box-shadow 0.25s ease, transform 0.15s ease !important;
+}
+[data-testid="stLayoutWrapper"]:has(.marker-sound) button:hover,
+[data-testid="stLayoutWrapper"]:has(.marker-voice) button:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* =================================================================
+   11. HIỆU ỨNG CHUYỂN ĐỘNG (ANIMATIONS)
+================================================================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-up { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-slide-left { animation: slideInLeft 0.6s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Delay cho từng phần tử để tạo hiệu ứng nhịp nhàng */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* =================================================================
+   12. NÂNG CẤP TRANG THỐNG KÊ (STATS HERO & GLASS CARDS)
+================================================================= */
+
+/* Hero Header Thống Kê */
+.stats-hero {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 32px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(99,102,241,0.1) 100%);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.stats-hero:hover {
+    border-color: rgba(56,189,248,0.6);
+    box-shadow: 0 10px 28px rgba(56,189,248,0.18);
+    transform: translateY(-3px);
+}
+
+.stats-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.stats-hero-icon {
+    font-size: 2.8rem;
+    width: 72px; height: 72px;
+    background: rgba(56,189,248,0.15);
+    border: 1.5px solid rgba(56,189,248,0.4);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 20px rgba(56,189,248,0.15);
+}
+
+.stats-hero-title {
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px 0 !important;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: left !important;
+    width: auto !important;
+}
+
+.stats-hero-sub {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    margin: 0 !important;
+}
+
+/* Glass KPI Cards */
+.glass-kpi {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 24px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.glass-kpi:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+.glass-kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: var(--accent-color, #38bdf8);
+    opacity: 0.6;
+}
+
+.glass-kpi-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.glass-kpi-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+}
+
+.glass-kpi-sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Table Styling */
+[data-testid="stDataFrame"] {
+    background: rgba(15, 23, 42, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+}
+
+[data-testid="stDataFrame"] [data-testid="stTable"] {
+    background: transparent !important;
+}
+
+/* Status Badge in Assessment Area */
+.current-assessment-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.current-assessment-box:hover {
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transform: translateY(-3px);
+}
+
+/* Stats section title + icon */
+.stats-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 4px 0 8px 0;
+}
+.stats-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.15);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    font-size: 0.95rem;
+}
+
+/* Giảm khoảng cách giữa các block trong tab thống kê */
+.animate-fade-up + .animate-fade-up,
+.animate-fade-up + div,
+div + .animate-fade-up {
+    margin-top: 0 !important;
+}
+
+/* Ép Streamlit giảm gap mặc định giữa các st.markdown trong stats */
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlock"] > div:has(.stats-hero),
+[data-testid="stVerticalBlock"] > div:has(.current-assessment-box),
+[data-testid="stVerticalBlock"] > div:has(.stats-section-title),
+[data-testid="stVerticalBlock"] > div:has(.stats-alert),
+[data-testid="stVerticalBlock"] > div:has(.kstat-card) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Alert banner in stats section */
+.stats-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    border: 1px solid transparent;
+}
+.stats-alert-safe {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: rgba(22, 163, 74, 0.35);
+    color: #bbf7d0;
+}
+.stats-alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fecaca;
+}
+
+/* KPI pill cards (original layout) */
+.kpi-pill {
+    --accent: #22d3ee;
+    background: rgba(2, 6, 23, 0.45);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 18px 22px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.kpi-pill:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transform: translateY(-4px) scale(1.01);
+}
+.kpi-pill-title {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.kpi-pill-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+}
+.kpi-pill-value span {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    margin-left: 6px;
+    font-weight: 600;
+}
+.kpi-pill-sub {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 6px;
+}
+.kpi-total { --accent: #22d3ee; }
+.kpi-drowsy { --accent: #f87171; }
+.kpi-yawn { --accent: #fbbf24; }
+
+/* =================================================================
+   13. KPI STAT CARDS (BỘ THẺ THỐNG KÊ MỚI – 4 CỘT)
+================================================================= */
+.kstat-card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 20px 18px 16px 18px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1), box-shadow 0.28s ease, border-color 0.28s ease;
+    min-height: 130px;
+}
+
+/* Thanh màu trên cùng */
+.kstat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--kstat-accent, #38bdf8);
+    border-radius: 18px 18px 0 0;
+}
+
+/* Vòng sáng nền */
+.kstat-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, var(--kstat-glow, rgba(56,189,248,0.12)) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.kstat-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--kstat-accent, #38bdf8);
+    box-shadow: 0 12px 32px -8px var(--kstat-glow, rgba(56,189,248,0.25));
+}
+
+/* Màu biến thể */
+.kstat-blue  { --kstat-accent: #38bdf8; --kstat-glow: rgba(56,189,248,0.20); }
+.kstat-red   { --kstat-accent: #f87171; --kstat-glow: rgba(248,113,113,0.22); }
+.kstat-amber { --kstat-accent: #fbbf24; --kstat-glow: rgba(251,191,36,0.20);  }
+.kstat-green { --kstat-accent: #4ade80; --kstat-glow: rgba(74,222,128,0.18);  }
+
+/* Icon lớn */
+.kstat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+}
+.kstat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+.kstat-value {
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    font-family: 'Inter', ui-monospace, sans-serif;
+}
+.kstat-sub {
+    font-size: 0.73rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Delta badge so sánh hôm qua */
+.kstat-delta {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+}
+.kstat-delta.bad     { background: rgba(248,113,113,0.18); color: #f87171; }
+.kstat-delta.good    { background: rgba(74,222,128,0.15);  color: #4ade80; }
+.kstat-delta.neutral { background: rgba(100,116,139,0.20); color: #94a3b8; }
+
+/* =================================================================
+   14. INSIGHT BAR & EMPTY STATE
+================================================================= */
+.stats-insight {
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    color: #bae6fd;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+.stats-empty {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* =================================================================
+   15. ALERT SA-ICON & SESSION CARDS
+================================================================= */
+.stats-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.sa-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Thanh tóm tắt phiên */
+.session-summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    gap: 12px;
+}
+
+/* Card thông tin phiên */
+.session-info-card {
+    background: rgba(15,23,42,0.5);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+.sic-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.sic-row:last-child { border-bottom: none; }
+.sic-key {
+    font-size: 0.80rem;
+    color: #64748b;
+    font-weight: 600;
+}
+.sic-val {
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    font-weight: 700;
+}
+
+/* Delay 4 cho animation */
+.delay-4 { animation-delay: 0.5s; }
+
+/* =================================================================
+   16. RESET ZONE CARD (SECTION KHÔI PHỤC MẶC ĐỊNH)
+================================================================= */
+.reset-zone-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg,
+        rgba(255, 140, 0, 0.06) 0%,
+        rgba(255, 80, 40, 0.08) 50%,
+        rgba(255, 200, 0, 0.04) 100%
+    );
+    border: 1.5px solid rgba(255, 165, 0, 0.35);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.reset-zone-card:hover {
+    border-color: rgba(255, 165, 0, 0.65);
+    box-shadow: 0 0 32px rgba(255, 165, 0, 0.14);
+    transform: translateY(-2px);
+}
+
+/* Vòng sáng trang trí góc phải */
+.reset-zone-card::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(255,165,0,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Thanh màu trên cùng */
+.reset-zone-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f97316, #fbbf24, #f97316);
+    border-radius: 18px 18px 0 0;
+}
+
+.reset-zone-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+}
+
+.reset-zone-icon {
+    font-size: 2rem;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(255,140,0,0.25), rgba(255,80,40,0.2));
+    border: 1.5px solid rgba(255,165,0,0.4);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(255,165,0,0.18);
+}
+
+.reset-zone-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reset-zone-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fcd34d;
+    letter-spacing: 0.1px;
+}
+
+.reset-zone-sub {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+/* Tags hiển thị các mục sẽ bị reset */
+.reset-zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.reset-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(255, 165, 0, 0.12);
+    border: 1px solid rgba(255, 165, 0, 0.35);
+    color: #fcd34d;
+    letter-spacing: 0.2px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: default;
+}
+
+.reset-tag:hover {
+    background: rgba(255, 165, 0, 0.22);
+    transform: translateY(-1px);
+}

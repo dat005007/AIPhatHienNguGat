@@ -1,0 +1,5 @@
+{
+    "python.analysis.typeCheckingMode": "off",
+    "pyre.enable": false,
+    "python.linting.enabled": false
+}
